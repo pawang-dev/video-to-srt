@@ -19,9 +19,10 @@ If a step fails, stop and report it.
 
 # Project notes (video-to-srt)
 
-- The product is the skill in `plugins/video-to-srt/skills/video-to-srt/` (`SKILL.md`, `scripts/`, `references/`).
-  One skill serves three agents: Claude Code (`.claude-plugin/`), Codex (`.codex-plugin/` and root `plugin.json`) and
-  Antigravity `agy` (root `plugin.json`). Do not fork the skill per agent.
+- The product is the skill in `skills/video-to-srt/` (`SKILL.md`, `scripts/`, `references/`).
+  One skill serves three agents: Claude Code (`.claude-plugin/plugin.json`), Codex (root `plugin.json`, marketplace in
+  `.agents/plugins/` or `.claude-plugin/`) and Antigravity `agy` (root `plugin.json`). The repository root is the plugin.
+  Do not fork the skill per agent.
 - Before opening a PR run: `python3 scripts/validate-plugin.py` and `bash tests/flow.test.sh`.
 - Version bumps touch all manifests and `.claude-plugin/marketplace.json`; the validator checks they agree.
 - Keep dependencies light (stdlib, numpy, soundfile, pillow, sherpa-onnx). Models must be downloadable from GitHub.

@@ -11,7 +11,7 @@ Works for songs, lyrics, music under speech, two-person dialogue and text burned
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](#claude-code)
 [![Codex plugin](https://img.shields.io/badge/Codex-plugin-10A37F)](#codex)
 [![Antigravity agy](https://img.shields.io/badge/Antigravity-agy-60A5FA)](#antigravity-agy)
-[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-0B1220)](plugins/video-to-srt/skills/video-to-srt/SKILL.md)
+[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-0B1220)](skills/video-to-srt/SKILL.md)
 
 [English](README.md) · [Bahasa Indonesia](README.id.md) · [pawang.dev](https://www.pawang.dev)
 
@@ -46,7 +46,7 @@ Instead of trusting one automatic transcript, the agent follows a measured workf
 
 ## Install
 
-Pick your agent. The plugin lives in [`plugins/video-to-srt`](plugins/video-to-srt) and is shared by all three.
+Pick your agent. The repository root is the plugin, so all three install from the same place.
 
 ### Claude Code
 
@@ -67,16 +67,16 @@ Start a new task after installing, then check that the `video-to-srt` skill appe
 ### Antigravity (`agy`)
 
 ```bash
-agy plugin install https://github.com/pawang-dev/video-to-srt/plugins/video-to-srt
+agy plugin install https://github.com/pawang-dev/video-to-srt
 agy plugin list
 ```
 
-From a local clone: `agy plugin install ./plugins/video-to-srt`.
+From a local clone: `agy plugin install .`
 
 ### Claude.ai, or any agent that reads `SKILL.md`
 
 - Download `video-to-srt.skill` from the [latest release](https://github.com/pawang-dev/video-to-srt/releases/latest) and upload it under *Settings → Capabilities → Skills*.
-- Or copy `plugins/video-to-srt/skills/video-to-srt/` into your agent's skills folder (for example `.agents/skills/`).
+- Or copy `skills/video-to-srt/` into your agent's skills folder (for example `.agents/skills/`).
 - Or use the open installer: `npx skills add pawang-dev/video-to-srt`.
 
 ## Use it
@@ -122,7 +122,7 @@ flowchart LR
 | `build_srt.py` | Build, parse and check SRT (overlaps, speed, ffmpeg parse) |
 | `coverage.py` | List active audio that has no subtitle |
 
-Details and hard-won lessons: [`references/lessons.md`](plugins/video-to-srt/skills/video-to-srt/references/lessons.md).
+Details and hard-won lessons: [`references/lessons.md`](skills/video-to-srt/references/lessons.md).
 
 ## FAQ
 
@@ -158,13 +158,11 @@ No. It gives you an accurate first version plus a list of lines worth a human li
 ## Repository layout
 
 ```text
-.claude-plugin/marketplace.json     Claude Code marketplace
+skills/video-to-srt/                the skill: SKILL.md, scripts/, references/
+plugin.json                         portable manifest (Antigravity agy, Codex)
+.claude-plugin/plugin.json          Claude Code manifest
+.claude-plugin/marketplace.json     Claude Code marketplace (also read by Codex)
 .agents/plugins/marketplace.json    Codex marketplace
-plugins/video-to-srt/
-  plugin.json                       portable manifest (Antigravity agy, Codex)
-  .claude-plugin/plugin.json        Claude Code manifest
-  .codex-plugin/plugin.json         Codex compatibility manifest
-  skills/video-to-srt/              the skill: SKILL.md, scripts/, references/
 docs/flow.md                        how changes are made here (Issue → Commit → PR → Review → Merge)
 scripts/                            repo tooling (validate, package, start-task, open-pr)
 ```

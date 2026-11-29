@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Validate the plugin packaging for Claude Code, Codex and Antigravity (agy).
 
-Checks: manifests parse, name/version agree everywhere, marketplace paths exist, SKILL.md frontmatter
+The repository root is the plugin: .claude-plugin/plugin.json (Claude Code), plugin.json (portable: agy, Codex),
+skills/<name>/SKILL.md. Checks: manifests parse, name/version agree everywhere, marketplace paths exist, SKILL.md frontmatter
 is valid, every skill script compiles. Exit code 1 on any problem. Stdlib only.
 """
 import json
@@ -12,7 +13,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PLUGIN = ROOT / "plugins" / "video-to-srt"
+PLUGIN = ROOT  # the repository root is the plugin
 errors: list[str] = []
 
 
@@ -25,13 +26,12 @@ def load(path: Path):
 
 
 claude = load(PLUGIN / ".claude-plugin" / "plugin.json")
-codex = load(PLUGIN / ".codex-plugin" / "plugin.json")
 portable = load(PLUGIN / "plugin.json")
 claude_mkt = load(ROOT / ".claude-plugin" / "marketplace.json")
 codex_mkt = load(ROOT / ".agents" / "plugins" / "marketplace.json")
 
 # name and version must be identical everywhere
-seen = {"claude": claude, "codex": codex, "portable": portable}
+seen = {"claude": claude, "portable": portable}
 for key, m in seen.items():
     for field in ("name", "version", "description", "license"):
         if not m.get(field):
@@ -59,7 +59,7 @@ for entry in codex_mkt.get("plugins", []):
 # skills
 skills = sorted((PLUGIN / "skills").glob("*/SKILL.md"))
 if not skills:
-    errors.append("no SKILL.md found under plugins/video-to-srt/skills/")
+    errors.append("no SKILL.md found under skills/")
 for sk in skills:
     text = sk.read_text(encoding="utf-8")
     m = re.match(r"---\n(.*?)\n---\n", text, re.S)

@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "video-to-srt",
-      "source": "./plugins/video-to-srt",
+      "source": "./",
       "description": "Turn any video or audio into accurate .srt subtitles in any language. Handles songs, lyrics, music under speech, two-person dialogue and text burned into the frame, using OCR + Whisper timing + a coverage check.",
       "version": "0.1.0",
       "author": {

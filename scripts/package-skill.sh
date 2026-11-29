@@ -6,6 +6,6 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 out=${1:-$root/dist}
 mkdir -p "$out"
 rm -f "$out/video-to-srt.skill"
-cd "$root/plugins/video-to-srt/skills"
+cd "$root/skills"
 zip -qr "$out/video-to-srt.skill" video-to-srt -x '*/__pycache__/*' '*.pyc'
 printf 'Built %s\n' "$out/video-to-srt.skill"
