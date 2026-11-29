@@ -11,6 +11,12 @@ __pycache__/
 *.traineddata
 .cache/
 v2s_*/
+# archives, patches and git bundles (share via releases, not commits)
+*.patch
+*.zip
+*.tar.gz
+*.bundle
+.bundle/
 # OS / editor
 .DS_Store
 .vscode/
