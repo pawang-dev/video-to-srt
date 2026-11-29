@@ -1,0 +1,14 @@
+# video-to-srt
+
+> Open-source agent skill and plugin that produces accurate .srt subtitle files from video or audio in any language, including songs, lyrics, music under speech, two-person dialogue and text burned into the frame. Installs into Claude Code, OpenAI Codex and Google Antigravity (agy). Maintained by pawang-dev (https://www.pawang.dev). License: MIT.
+
+## Docs
+- [README](https://github.com/pawang-dev/video-to-srt/blob/main/README.md): what it is, install commands for each agent, FAQ, limitations
+- [Skill instructions](https://github.com/pawang-dev/video-to-srt/blob/main/plugins/video-to-srt/skills/video-to-srt/SKILL.md): the 7-step workflow the agent follows
+- [Lessons learned](https://github.com/pawang-dev/video-to-srt/blob/main/plugins/video-to-srt/skills/video-to-srt/references/lessons.md): why plain Whisper output fails and how timings are measured
+- [Contributing](https://github.com/pawang-dev/video-to-srt/blob/main/CONTRIBUTING.md) and [workflow](https://github.com/pawang-dev/video-to-srt/blob/main/docs/flow.md)
+
+## Install
+- Claude Code: `/plugin marketplace add pawang-dev/video-to-srt` then `/plugin install video-to-srt@pawang-dev`
+- Codex: `codex plugin marketplace add pawang-dev/video-to-srt` then `codex plugin add video-to-srt@pawang-dev`
+- Antigravity: `agy plugin install https://github.com/pawang-dev/video-to-srt/plugins/video-to-srt`

@@ -1,0 +1,21 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - name: Validate plugin manifests and skill
+        run: python3 scripts/validate-plugin.py
+      - name: Test the workflow rules (git hooks, review verdict)
+        run: bash tests/flow.test.sh
+      - name: Package the skill
+        run: bash scripts/package-skill.sh

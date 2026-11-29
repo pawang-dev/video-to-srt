@@ -1,0 +1,47 @@
+[
+ {
+  "start": 0.1,
+  "end": 1.3,
+  "text": "Yo, Googie."
+ },
+ {
+  "start": 2.6,
+  "end": 4.3,
+  "text": "How do you say tomorrow in Spanish?"
+ },
+ {
+  "start": 5.4,
+  "end": 6.3,
+  "text": "Mañana."
+ },
+ {
+  "start": 6.8,
+  "end": 7.5,
+  "text": "Morning?"
+ },
+ {
+  "start": 19.8,
+  "end": 27.25,
+  "text": "Try this. Tomorrow morning, the strange spider from Spain\nskillfully scratches the spider web on the mountain."
+ },
+ {
+  "start": 29.3,
+  "end": 32.3,
+  "text": "Mañana por la mañana, la extraña araña de España."
+ },
+ {
+  "start": 32.4,
+  "end": 35.7,
+  "text": "Araña con maña, la telaraña de la montaña."
+ },
+ {
+  "start": 35.8,
+  "end": 38.8,
+  "text": "Mañana por la mañana, la extraña araña de España."
+ },
+ {
+  "start": 38.9,
+  "end": 42.4,
+  "text": "Araña con maña, la telaraña de la montaña."
+ }
+]

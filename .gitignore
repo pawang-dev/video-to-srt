@@ -1,0 +1,17 @@
+# build output
+dist/
+__pycache__/
+*.pyc
+# local media and model downloads (never commit)
+*.mp4
+*.mkv
+*.mov
+*.wav
+*.onnx
+*.traineddata
+.cache/
+v2s_*/
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

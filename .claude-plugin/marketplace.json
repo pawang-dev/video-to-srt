@@ -1,0 +1,40 @@
+{
+  "name": "pawang-dev",
+  "owner": {
+    "name": "pawang-dev",
+    "url": "https://www.pawang.dev"
+  },
+  "metadata": {
+    "description": "Agent plugins by pawang.dev",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "video-to-srt",
+      "source": "./plugins/video-to-srt",
+      "description": "Turn any video or audio into accurate .srt subtitles in any language. Handles songs, lyrics, music under speech, two-person dialogue and text burned into the frame, using OCR + Whisper timing + a coverage check.",
+      "version": "0.1.0",
+      "author": {
+        "name": "pawang-dev",
+        "url": "https://www.pawang.dev"
+      },
+      "homepage": "https://www.pawang.dev",
+      "repository": "https://github.com/pawang-dev/video-to-srt",
+      "license": "MIT",
+      "keywords": [
+        "srt",
+        "subtitles",
+        "subtitle-generator",
+        "video-to-srt",
+        "transcription",
+        "speech-to-text",
+        "whisper",
+        "ocr",
+        "lyrics",
+        "ffmpeg",
+        "multilingual"
+      ],
+      "category": "media"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use video-to-srt, please cite it as below."
+title: "video-to-srt: agent skill for accurate SRT subtitles from video"
+type: software
+authors:
+  - name: "pawang-dev"
+    website: "https://www.pawang.dev"
+repository-code: "https://github.com/pawang-dev/video-to-srt"
+url: "https://www.pawang.dev"
+license: MIT
+version: 0.1.0
+date-released: "2026-11-29"
+keywords: [srt, subtitles, whisper, ocr, lyrics, claude-code, codex, antigravity, agent-skills]
