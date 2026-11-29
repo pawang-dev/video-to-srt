@@ -55,14 +55,14 @@ codex plugin add video-to-srt@pawang-dev
 ### Antigravity (`agy`)
 
 ```bash
-agy plugin install https://github.com/pawang-dev/video-to-srt/plugins/video-to-srt
+agy plugin install https://github.com/pawang-dev/video-to-srt
 agy plugin list
 ```
 
 ### Claude.ai atau agen lain yang membaca `SKILL.md`
 
 - Unduh `video-to-srt.skill` dari [rilis terbaru](https://github.com/pawang-dev/video-to-srt/releases/latest), lalu unggah di *Settings → Capabilities → Skills*.
-- Atau salin folder `plugins/video-to-srt/skills/video-to-srt/` ke folder skill agen Anda.
+- Atau salin folder `skills/video-to-srt/` ke folder skill agen Anda.
 - Atau pakai `npx skills add pawang-dev/video-to-srt`.
 
 ## Cara pakai

@@ -8,7 +8,7 @@
       "name": "video-to-srt",
       "source": {
         "source": "local",
-        "path": "./plugins/video-to-srt"
+        "path": "./"
       },
       "policy": {
         "installation": "AVAILABLE",

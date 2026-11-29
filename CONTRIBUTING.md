@@ -5,7 +5,7 @@ Thanks for helping! Bug reports on tricky videos are as valuable as code.
 ## Ways to contribute
 
 - **Report a video that fails** (wrong timing, dropped lyrics, wrong language). Describe the media type, language(s) and which step failed. Never attach copyrighted media; a short synthetic clip or a description is enough.
-- **Improve the skill**: instructions in `plugins/video-to-srt/skills/video-to-srt/SKILL.md`, lessons in `references/lessons.md`, scripts in `scripts/`.
+- **Improve the skill**: instructions in `skills/video-to-srt/SKILL.md`, lessons in `references/lessons.md`, scripts in `scripts/`.
 - **Add language notes**: OCR/ASR tips for a language or script (Tesseract code, Whisper quirks).
 - **Exercise the `faster-whisper` backend** on a machine with unrestricted internet and report results.
 - **Docs and translations**: README translations are welcome (`README.<lang>.md`).
@@ -46,7 +46,7 @@ Someone other than the author reviews the diff against the issue and ends the re
 - Models must come from hosts reachable in locked-down sandboxes (GitHub). Keep `references/sandbox.md` accurate.
 - Keep `SKILL.md` short and imperative; move detail to `references/`. State *why*, not only *what*.
 - Changing behavior? Re-run the scripts on a real clip and say what you observed in the PR (**Verification**).
-- Releasing: bump the version in all three manifests and in `.claude-plugin/marketplace.json` (the validator checks they match),
+- Releasing: bump the version in `plugin.json`, `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` (the validator checks they match),
   update `CHANGELOG.md`, then tag `vX.Y.Z`.
 
 ## Code of conduct
