@@ -56,6 +56,16 @@ for entry in codex_mkt.get("plugins", []):
     if entry.get("name") != claude.get("name"):
         errors.append("codex marketplace plugin name differs from manifest name")
 
+# ruleset: valid JSON, required checks present, admin bypass only through a pull request
+ruleset = load(ROOT / ".github" / "ruleset.json")
+contexts = {c.get("context") for r in ruleset.get("rules", []) if r.get("type") == "required_status_checks"
+            for c in r.get("parameters", {}).get("required_status_checks", [])}
+if not {"pr-policy", "review-gate"} <= contexts:
+    errors.append("ruleset must require the pr-policy and review-gate status checks")
+for actor in ruleset.get("bypass_actors") or []:
+    if actor.get("bypass_mode") != "pull_request":
+        errors.append(f"ruleset bypass must be 'pull_request' only, found {actor.get('bypass_mode')!r}")
+
 # skills
 skills = sorted((PLUGIN / "skills").glob("*/SKILL.md"))
 if not skills:

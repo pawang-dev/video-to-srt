@@ -36,6 +36,10 @@ The review gate only counts reviews from `OWNER`, `MEMBER` or `COLLABORATOR`, on
 verdict wins. A comment-style review with `Verdict: approve` counts, so a solo maintainer can have a separate agent session
 review without needing a second GitHub account.
 
+Repository admins are on the ruleset's bypass list in **pull request only** mode: an admin can merge a PR without waiting for
+checks (for example to repair a broken workflow), but cannot push directly to the default branch. Because agents often run with
+the owner's `gh` token, never use the bypass to get around a failing check; fix the cause instead.
+
 ## Never
 
 Push to the default branch, use `--no-verify` or `--force`, edit hooks, workflows or rulesets to get past a failing check,
