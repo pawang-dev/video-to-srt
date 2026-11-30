@@ -23,7 +23,8 @@ If a step fails, stop and report it.
   One skill serves three agents: Claude Code (`.claude-plugin/plugin.json`), Codex (root `plugin.json`, marketplace in
   `.agents/plugins/` or `.claude-plugin/`) and Antigravity `agy` (root `plugin.json`). The repository root is the plugin.
   Do not fork the skill per agent.
-- Before opening a PR run: `python3 scripts/validate-plugin.py` and `bash tests/flow.test.sh`.
+- Before opening a PR run: `python3 scripts/validate-plugin.py`, `bash tests/flow.test.sh` and
+  `python3 -m unittest discover -s tests/skill`. Changed a script? Add or update its test in `tests/skill/`.
 - Version bumps touch all manifests and `.claude-plugin/marketplace.json`; the validator checks they agree.
 - Keep dependencies light (stdlib, numpy, soundfile, pillow, sherpa-onnx). Models must be downloadable from GitHub.
 - Full workflow explanation: `docs/flow.md`. Contribution guide: `CONTRIBUTING.md`.

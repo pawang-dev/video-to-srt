@@ -27,6 +27,7 @@ git commit -m "fix(ocr): keep accents when polarity is light"
 
 # 3. Verify, then open the PR
 python3 scripts/validate-plugin.py && bash tests/flow.test.sh
+python3 -m unittest discover -s tests/skill -v   # needs numpy, soundfile, pillow, ffmpeg, tesseract; tests skip when a tool is missing
 scripts/open-pr.sh pr-body.md
 ```
 
@@ -46,7 +47,10 @@ Someone other than the author reviews the diff against the issue and ends the re
 - Models must come from hosts reachable in locked-down sandboxes (GitHub). Keep `references/sandbox.md` accurate.
 - Keep `SKILL.md` short and imperative; move detail to `references/`. State *why*, not only *what*.
 - Changing behavior? Re-run the scripts on a real clip and say what you observed in the PR (**Verification**).
-- Releasing: bump the version in `plugin.json`, `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` (the validator checks they match),
+- Releasing: in a release PR bump the version in `plugin.json`, `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` (the validator checks they match),
+  rename `## [Unreleased]` in `CHANGELOG.md` to `## [X.Y.Z] - date`, and merge. Then tag the merge commit on `main`:
+  `git tag vX.Y.Z && git push origin vX.Y.Z`. The Release workflow validates, packages `video-to-srt.skill` and publishes the GitHub
+  release with that changelog section as notes (it refuses tags that are not on `main` or do not match the version).
   update `CHANGELOG.md`, then tag `vX.Y.Z`.
 
 ## Code of conduct

@@ -8,6 +8,11 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - `.gitignore` entries for `*.patch`, `*.zip`, `*.tar.gz`, `*.bundle` and `.bundle/`.
 - Ruleset bypass for repository admins in *pull request only* mode; the validator rejects any other bypass mode.
 - `scripts/bootstrap-github.sh` sets the default merge commit message to "Pull request title".
+- Unit tests for the skill scripts (`tests/skill/`, run in CI as the `skill-tests` job): time formats, SRT build/parse/check,
+  coverage gaps on synthetic audio, OCR preprocessing and the ASR noise filter.
+- Release workflow: pushing a `vX.Y.Z` tag on `main` validates, packages `video-to-srt.skill` and publishes the release with the
+  CHANGELOG section as notes (`scripts/release-notes.sh`).
+- CI and release badges in the README.
 
 ### Changed
 - The repository root is now the plugin: the skill moved to `skills/video-to-srt/`, `plugins/` and the redundant

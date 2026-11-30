@@ -19,3 +19,15 @@ jobs:
         run: bash tests/flow.test.sh
       - name: Package the skill
         run: bash scripts/package-skill.sh
+
+  skill-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - name: Install system tools (ffmpeg, tesseract)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg tesseract-ocr
+      - name: Install Python dependencies in a venv
+        run: python3 -m venv .venv && .venv/bin/pip install -q numpy soundfile pillow
+      - name: Unit tests for the skill scripts
+        run: .venv/bin/python -m unittest discover -s tests/skill -v
