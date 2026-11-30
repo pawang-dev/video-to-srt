@@ -24,6 +24,9 @@ flowchart LR
 
 Types: `feat fix docs refactor test chore ci`.
 
+The repository's default merge commit message is "Pull request title", so each merge on `main` has a Conventional Commit
+subject such as `feat(ocr): keep accents (#12)`. `git log --first-parent --oneline` then reads like a changelog.
+
 ## How it is enforced
 
 | Layer | Files | What it blocks |
