@@ -24,7 +24,11 @@ from PIL import Image, ImageOps
 from common import HOME, TESSDATA, die, run
 
 
-def ocr_image(im: Image.Image, lang: str, psm: str, polarity: str) -> str:
+def prepare_for_ocr(im: Image.Image, polarity: str = "auto"):
+    """Grayscale, dark text on a light background, contrast stretched, padded and 2x enlarged.
+
+    Returns None for a flat image (no text). Kept separate from tesseract so it can be unit-tested.
+    """
     g = im.convert("L")
     arr = np.asarray(g)
     # tesseract wants dark text on a light background
@@ -33,9 +37,15 @@ def ocr_image(im: Image.Image, lang: str, psm: str, polarity: str) -> str:
         g = ImageOps.invert(g)
     g = ImageOps.autocontrast(g)  # without this, grey-on-dark bubbles come back empty
     if np.asarray(g).std() < 8:  # flat image: no text
-        return ""
+        return None
     g = ImageOps.expand(g, border=20, fill=255)
-    g = g.resize((g.width * 2, g.height * 2))
+    return g.resize((g.width * 2, g.height * 2))
+
+
+def ocr_image(im: Image.Image, lang: str, psm: str, polarity: str) -> str:
+    g = prepare_for_ocr(im, polarity)
+    if g is None:
+        return ""
     tmp = Path(tempfile.gettempdir()) / f"ocr_{os.getpid()}.png"
     g.save(tmp)
     env = dict(os.environ)

@@ -7,6 +7,8 @@
 **Generate accurate `.srt` subtitles from any video or audio, in any language, with an AI agent.**
 Works for songs, lyrics, music under speech, two-person dialogue and text burned into the video.
 
+[![CI](https://github.com/pawang-dev/video-to-srt/actions/workflows/ci.yml/badge.svg)](https://github.com/pawang-dev/video-to-srt/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/pawang-dev/video-to-srt?color=0EA5A4)](https://github.com/pawang-dev/video-to-srt/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0EA5A4.svg)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](#claude-code)
 [![Codex plugin](https://img.shields.io/badge/Codex-plugin-10A37F)](#codex)
