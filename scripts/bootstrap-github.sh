@@ -31,6 +31,11 @@ gh repo create "$OWNER/$REPO" --public --description "$DESCRIPTION" --homepage "
 gh repo edit "$OWNER/$REPO" --add-topic "$TOPICS" --enable-issues --enable-wiki=false --enable-projects=false --enable-discussions=false \
   --delete-branch-on-merge --enable-merge-commit --enable-squash-merge=false --enable-rebase-merge=false
 
+# 3b. Merge commit default = "Pull request title": clean Conventional Commit subjects on main ("feat: ... (#12)").
+#     Prints the stored values so a wrong enum mapping is visible immediately.
+gh api --method PATCH "repos/$OWNER/$REPO" -f merge_commit_title=PR_TITLE -f merge_commit_message=BLANK \
+  --jq '"merge commit default: title=\(.merge_commit_title) message=\(.merge_commit_message)"'
+
 # 4. Branch ruleset: PR required, pr-policy + review-gate must pass, no force-push or deletion of main.
 #    Repository admins can bypass only through a pull request (never push straight to main).
 gh api --method POST "repos/$OWNER/$REPO/rulesets" --input .github/ruleset.json >/dev/null
