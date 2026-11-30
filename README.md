@@ -33,7 +33,7 @@ Instead of trusting one automatic transcript, the agent follows a measured workf
 4. **Build and validate** the `.srt` (overlaps, reading speed, ffmpeg parse check).
 5. **Check coverage**: list every stretch where audio is active but no subtitle exists, then fill the gaps.
 
-> **Status:** early release (v0.1.0). Built and tested on a real music-and-dialogue video; see [Limitations](#limitations).
+> **Status:** early release. Built and tested on a real music-and-dialogue video; see [Limitations](#limitations).
 
 ## Why not just run Whisper on the whole file?
 

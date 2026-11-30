@@ -24,7 +24,7 @@ Agen tidak hanya mengandalkan satu hasil transkripsi, tetapi mengikuti alur yang
 4. **Susun dan validasi** `.srt` (tumpang tindih, kecepatan baca, uji parse ffmpeg).
 5. **Cek cakupan**: daftar semua bagian yang ada suaranya tapi belum punya subtitle, lalu lengkapi.
 
-> **Status:** rilis awal (v0.1.0), diuji pada video musik dan dialog sungguhan. Lihat [Keterbatasan](#keterbatasan).
+> **Status:** rilis awal, diuji pada video musik dan dialog sungguhan. Lihat [Keterbatasan](#keterbatasan).
 
 ## Kenapa tidak cukup dengan Whisper saja?
 
