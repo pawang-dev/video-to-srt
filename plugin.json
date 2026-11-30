@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "video-to-srt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Turn any video or audio into accurate .srt subtitles in any language. Handles songs, lyrics, music under speech, two-person dialogue and text burned into the frame, using OCR + Whisper timing + a coverage check.",
   "author": {
     "name": "pawang-dev",

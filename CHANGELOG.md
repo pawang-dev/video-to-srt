@@ -4,6 +4,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-30
+
 ### Added
 - `.gitignore` entries for `*.patch`, `*.zip`, `*.tar.gz`, `*.bundle` and `.bundle/`.
 - Ruleset bypass for repository admins in *pull request only* mode; the validator rejects any other bypass mode.
